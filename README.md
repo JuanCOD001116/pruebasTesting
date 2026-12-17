@@ -1,5 +1,50 @@
-# Task Manager API
+# ✅ Task Manager API — Quality Engineering Showcase
 
+**Spring Boot REST API built to demonstrate professional software quality practices: a SonarCloud quality gate that blocks pull requests, 99.3% test coverage, and acceptance tests that caught a real database bug.**
+
+![Java](https://img.shields.io/badge/Java_17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![SonarCloud](https://img.shields.io/badge/SonarCloud-Quality_Gate-F3702A?style=flat-square&logo=sonarcloud&logoColor=white)
+![Coverage](https://img.shields.io/badge/coverage-99.3%25-brightgreen?style=flat-square)
+
+## Overview
+
+Team project (3 people) for the Software Quality course at Universidad de Antioquia. The domain is simple on purpose — managing the lifecycle of tasks — so the focus stays on **how the software is built, tested and gated**.
+
+## Results
+
+| Metric | Before | After |
+|---|---|---|
+| Test coverage (JaCoCo) | 73.3% | **99.3%** |
+| SonarCloud issues | 3 | **0** |
+| Cognitive complexity of the validation logic | 15 | **removed** (Chain of Responsibility refactor) |
+| Acceptance scenarios (Karate) | — | **54 scenarios / 86 cases** |
+
+## Highlights
+
+- 🚦 **Quality gate in CI:** SonarCloud with a custom Quality Profile and Quality Gate, enforced by GitHub Actions so a pull request cannot be merged if it fails.
+- 🐞 **Tests that find real bugs:** the Karate acceptance suite caught a PostgreSQL sorting bug that unit tests (on H2) missed. It was fixed with JPA Specifications and covered with regression tests.
+- ♻️ **Refactoring without fear:** validation rules moved to the **Chain of Responsibility** pattern, passing the quality gate without changing a single test.
+- 🧪 **Test design techniques:** state-transition testing (17/17 cases), basis-path testing (McCabe), performance tests with `assertTimeout`, JUnit 5 + Mockito following the AAA pattern.
+- 🏗️ **Clean architecture:** layered design (Controller / Service / Repository), immutable DTOs, custom Bean Validation, centralized error handling, JPA auditing and Flyway migrations validated at startup.
+- 🐳 **Production-ready packaging:** multi-stage Docker image running as a non-root user, Docker Compose with PostgreSQL, and live OpenAPI/Swagger docs.
+- 🤖 **AI-assisted, spec-driven workflow:** features specified first and implemented with a coder agent and a reviewer agent.
+
+## Quick start
+
+```bash
+./gradlew bootRun --args='--spring.profiles.active=dev'   # local run with in-memory H2
+./gradlew test jacocoTestReport                            # unit + integration tests with coverage
+docker compose up --build                                  # PostgreSQL + API in containers
+```
+
+---
+
+## Documentación completa (español)
+
+### Task Manager API
 API REST para gestionar tareas construida con Spring Boot 3.3.13, Java 17, PostgreSQL y soporte Docker.
 
 ## Descripción
